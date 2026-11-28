@@ -1,5 +1,6 @@
 import Field from '../../components/Field'
 import Button from '../../components/Button'
+import { createPost } from '@/lib/blog'
 
 export default function Page() {
     return (
@@ -8,19 +9,25 @@ export default function Page() {
                 New blog post
             </h1>
 
-            <form>
-                <Field label="Title" type="text" required />
+            <form action={createPost}>
+                <Field
+                    label="Title"
+                    name="title"
+                    type="text"
+                    required
+                />
 
                 <label className="flex flex-col gap-2 m-4">
                     Content
                     <textarea
+                        name="content"
                         className="border rounded p-2"
                         rows={5}
                         required
                     />
                 </label>
 
-                <Button type="button">
+                <Button type="submit">
                     Publish
                 </Button>
             </form>
